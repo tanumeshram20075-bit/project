@@ -1,0 +1,63 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:#0f172a;
+}
+
+.profile-card{
+  width:450px;
+
+  text-align:center;
+
+  padding:50px;
+
+  border-radius:20px;
+
+  background:#1e293b;
+
+  border:1px solid #334155;
+}
+
+.avatar{
+  font-size:90px;
+  color:#3b82f6;
+}
+
+.profile-card h1{
+  margin-top:20px;
+  color:white;
+}
+
+.profile-card p{
+  margin-top:10px;
+  color:#94a3b8;
+}
+
+.profile-card button{
+  margin-top:30px;
+
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:#3b82f6;
+
+  color:white;
+
+  cursor:pointer;
+}

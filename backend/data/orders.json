@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1781291166813,
+    "userId": 1,
+    "items": [
+      {
+        "productname": "iPhone 16 Pro Max",
+        "price": 1199
+      }
+    ],
+    "totalPrice": 1199,
+    "createdAt": "2026-06-12T19:06:06.813Z"
+  },
+  {
+    "id": 1781376108766,
+    "userId": 1780943257748,
+    "items": [
+      {
+        "id": 2,
+        "productname": "Samsung Galaxy S25 Ultra",
+        "category": "Electronics",
+        "price": 1299,
+        "imageurls": [
+          "https://dummyimage.com/400x400/f03c3c/fff.png&text=Samsung"
+        ]
+      },
+      {
+        "id": 1,
+        "productname": "iPhone 16 Pro Max",
+        "category": "Electronics",
+        "price": 1199,
+        "imageurls": [
+          "https://dummyimage.com/400x400/000/fff.png&text=iPhone"
+        ]
+      }
+    ],
+    "totalPrice": 2498,
+    "createdAt": "2026-06-13T18:41:48.766Z"
+  }
+]

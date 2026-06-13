@@ -1,37 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
-      rel="stylesheet"
-    />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main>
-      <nav>
-        <h1>E-commerce</h1>
-        <div class="links">
-          <p id="home">Home</p>
-          <p>Products</p>
-          <p id="cart">Cart</p>
-        </div>
-        <div class="icon">
-          <i class="ri-shopping-cart-line"></i>
-          <i class="ri-user-fill"></i>
-        </div>
-      </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
 
-      <section></section>
+  <title>E-Commerce Shop</title>
 
-      <div class="cart-screen">
-        <h1>No Items added</h1>
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+      <div class="logo">
+        <i class="ri-store-2-fill"></i>
+        <h1>ShopHub</h1>
       </div>
-    </main>
 
-    <script src="script.js"></script>
-  </body>
+      <div class="links">
+        <p id="home">Home</p>
+        <p>Products</p>
+        <p id="cart">Cart</p>
+      </div>
+
+      <div class="actions">
+
+        <div class="icon">
+          <i
+            class="ri-shopping-cart-line"
+            id="cart-icon"
+          ></i>
+
+          <i
+            class="ri-user-fill"
+            id="profile-icon"
+          ></i>
+        </div>
+
+        <button id="logout">
+          Logout
+        </button>
+
+      </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+      <h1>
+        Discover Premium Products
+      </h1>
+
+      <p>
+        Shop the latest electronics,
+        fashion and accessories at
+        unbeatable prices.
+      </p>
+
+    </div>
+
+    <!-- PRODUCTS -->
+
+    <section></section>
+
+    <!-- CART -->
+
+    <div class="cart-screen">
+      <h2>Cart is Empty</h2>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
 </html>

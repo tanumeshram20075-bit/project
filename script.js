@@ -1,242 +1,336 @@
-// 1. navbar -> home and cart links
-// 2. product card
-// 3. dummy data from ai
-// 4. show that data on ui
-// 5. selection of clicked element
-// 6. make a new array of cartsData
-// 7. find selected card and push them into cartsdata
-// 8. then make a cart screen 
-// 9. show that carts data into carts screen(make sure to write code in function)
-// 10. remove from cart -> onClick="deleteFromcart(index)"
+// ===============================
+// DOM Elements
+// ===============================
 
+const section = document.querySelector("section");
+const cartScreen = document.querySelector(".cart-screen");
+const homeBtn = document.querySelector("#home");
+const cartBtn = document.querySelector("#cart");
+const cartIcon =
+  document.querySelector("#cart-icon");
 
+const profileIcon =
+  document.querySelector("#profile-icon");
 
+const token = localStorage.getItem("token");
+const user = JSON.parse(
+  localStorage.getItem("user")
+);
 
+console.log(token);
+console.log(user);
+// ===============================
+// State
+// ===============================
 
-// dummy data-----
-let productsData = [
-  {
-    productname: "iPhone 16 Pro Max",
-    category: "Electronics",
-    price: 1199,
-    imageurls: ["https://dummyimage.com/400x400/000/fff.png&text=iPhone"],
-  },
-  {
-    productname: "Samsung Galaxy S25 Ultra",
-    category: "Electronics",
-    price: 1299,
-    imageurls: ["https://dummyimage.com/400x400/f03c3c/fff.png&text=Samsung"],
-  },
-  {
-    productname: "MacBook Air M3",
-    category: "Electronics",
-    price: 1099,
-    imageurls: ["https://dummyimage.com/400x400/007bff/fff.png&text=MacBook"],
-  },
-  {
-    productname: "Sony WH-1000XM5",
-    category: "Electronics",
-    price: 399,
-    imageurls: ["https://dummyimage.com/400x400/28a745/fff.png&text=Sony"],
-  },
-  {
-    productname: "Nike Air Max 90",
-    category: "Footwear",
-    price: 120,
-    imageurls: ["https://dummyimage.com/400x400/dc3545/fff.png&text=Nike"],
-  },
-  {
-    productname: "Adidas Ultraboost",
-    category: "Footwear",
-    price: 190,
-    imageurls: ["https://dummyimage.com/400x400/ffc107/000.png&text=Adidas"],
-  },
-  {
-    productname: "Levis 501 Jeans",
-    category: "Clothing",
-    price: 69,
-    imageurls: ["https://dummyimage.com/400x400/6f42c1/fff.png&text=Levis"],
-  },
-  {
-    productname: "Ray-Ban Wayfarer",
-    category: "Accessories",
-    price: 160,
-    imageurls: ["https://dummyimage.com/400x400/fd7e14/fff.png&text=RayBan"],
-  },
-  {
-    productname: "Apple Watch Series 10",
-    category: "Wearables",
-    price: 429,
-    imageurls: [
-      "https://dummyimage.com/400x400/20c997/fff.png&text=AppleWatch",
-    ],
-  },
-  {
-    productname: "DJI Mini 4 Pro",
-    category: "Electronics",
-    price: 759,
-    imageurls: ["https://dummyimage.com/400x400/17a2b8/fff.png&text=DJI"],
-  },
-  {
-    productname: "Canon EOS R6 II",
-    category: "Cameras",
-    price: 2499,
-    imageurls: ["https://dummyimage.com/400x400/343a40/fff.png&text=Canon"],
-  },
-  {
-    productname: "YETI Rambler",
-    category: "Kitchen",
-    price: 38,
-    imageurls: ["https://dummyimage.com/400x400/00d4aa/fff.png&text=YETI"],
-  },
-  {
-    productname: "Dyson V15",
-    category: "Home Appliances",
-    price: 749,
-    imageurls: ["https://dummyimage.com/400x400/6610f2/fff.png&text=Dyson"],
-  },
-  {
-    productname: "Patagonia Nano Puff",
-    category: "Clothing",
-    price: 239,
-    imageurls: ["https://dummyimage.com/400x400/198754/fff.png&text=Patagonia"],
-  },
-  {
-    productname: "Kindle Paperwhite",
-    category: "Electronics",
-    price: 159,
-    imageurls: ["https://dummyimage.com/400x400/0dcaf0/000.png&text=Kindle"],
-  },
-  {
-    productname: "Bose QC Earbuds",
-    category: "Electronics",
-    price: 279,
-    imageurls: ["https://dummyimage.com/400x400/e83e8c/fff.png&text=Bose"],
-  },
-  {
-    productname: "Garmin Venu 3",
-    category: "Wearables",
-    price: 449,
-    imageurls: ["https://dummyimage.com/400x400/495057/fff.png&text=Garmin"],
-  },
-  {
-    productname: "Stanley Quencher",
-    category: "Kitchen",
-    price: 45,
-    imageurls: ["https://dummyimage.com/400x400/007bff/fff.png&text=Stanley"],
-  },
-  {
-    productname: "Oakley Holbrook",
-    category: "Accessories",
-    price: 149,
-    imageurls: ["https://dummyimage.com/400x400/28a745/fff.png&text=Oakley"],
-  },
-];
-
-//  render dummy data into ui
-let section = document.querySelector("section");
-let allProducts = "";
-
-productsData.forEach(function (elem, index) {
-  allProducts += `<div class="product-card">
-          <div class="img">
-            <img
-              src="${elem.imageurls[0]}"
-              alt=""
-            />
-          </div>
-
-          <div class="content">
-            <h3>Name: <span>${elem.productname}</span></h3>
-            <h3>Category: ${elem.category}</h3>
-            <h3>Price:m <span>$${elem.price}</span></h3>
-          </div>
-
-          <div class="btns">
-            <button>Remove</button>
-            <button id="${index}">Add to Cart</button>
-          </div>
-        </div>`;
-});
-
-section.innerHTML = allProducts;
-
-// ------------------
-
-// render ui in cart screen
-let cartScreen = document.querySelector(".cart-screen");
-
+let productsData = [];
 let cartsData = [];
 
-function renderCartsUi() {
-  let cartsUi = "";
+// ===============================
+// Fetch Products From Backend
+// ===============================
 
-  cartsData.forEach(function (elem, index) {
-    cartsUi += `<div class="product-card">
-            <div class="img">
-              <img
-                src="${elem.imageurls[0]}"
-                alt=""
-              />
-            </div>
-  
-            <div class="content">
-              <h3>Name: <span>${elem.productname}</span></h3>
-              <h3>Category: ${elem.category}</h3>
-              <h3>Price:m <span>$${elem.price}</span></h3>
-            </div>
-<div class="btns">
-            <button onClick="deleteFromCart(${index})">Remove</button>
-          </div>
+async function getProducts() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/products"
+    );
 
-          </div>`;
-  });
+    if (!response.ok) {
+      throw new Error("Failed to fetch products");
+    }
 
-  cartScreen.innerHTML = cartsUi;
+    productsData = await response.json();
+
+    renderProducts();
+  } catch (error) {
+    console.error("Products Error:", error);
+
+    section.innerHTML = `
+      <h2>Unable to load products</h2>
+    `;
+  }
 }
 
-// ---------------------
+// ===============================
+// Fetch Cart Items From Backend
+// ===============================
 
-// Add to cart functionality jisme ham cartsData
-// Array me Selected card push kar rahe hai
-let homeBtn = document.querySelector("#home");
-let cartBtn = document.querySelector("#cart");
+async function getCartItems() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/cart"
+    );
 
-section.addEventListener("click", function (dets) {
-  if (!dets.target.id) {
+    if (!response.ok) {
+      throw new Error("Failed to fetch cart items");
+    }
+
+    cartsData = await response.json();
+
+    renderCartsUi();
+  } catch (error) {
+    console.error("Cart Error:", error);
+  }
+}
+
+// ===============================
+// Render Products
+// ===============================
+
+function renderProducts() {
+  let productsHTML = "";
+
+  productsData.forEach((product, index) => {
+    productsHTML += `
+      <div class="product-card">
+
+        <div class="img">
+          <img
+            src="${product.imageurls[0]}"
+            alt="${product.productname}"
+          />
+        </div>
+
+        <div class="content">
+          <h3>Name: <span>${product.productname}</span></h3>
+          <h3>Category: <span>${product.category}</span></h3>
+          <h3>Price: <span>$${product.price}</span></h3>
+        </div>
+
+        <div class="btns">
+          <button
+            class="add-to-cart-btn"
+            data-index="${index}">
+            Add To Cart
+          </button>
+        </div>
+
+      </div>
+    `;
+  });
+
+  section.innerHTML = productsHTML;
+}
+
+// ===============================
+// Render Cart
+// ===============================
+
+function renderCartsUi() {
+  if (cartsData.length === 0) {
+    cartScreen.innerHTML = `
+      <h2 style="text-align:center;">
+        Cart is Empty
+      </h2>
+    `;
+
+    updateCartCount();
     return;
   }
 
-  let clickedCard = productsData.find(function (elem, index) {
-    return index == dets.target.id;
+  let cartHTML = "";
+
+  cartsData.forEach((product, index) => {
+    cartHTML += `
+      <div class="product-card">
+
+        <div class="img">
+          <img
+            <img
+  src="${product.imageurls?.[0] || 'https://dummyimage.com/400x400/ccc/000.png&text=No+Image'}"
+  alt="${product.productname}"
+/>
+          />
+        </div>
+
+        <div class="content">
+          <h3>Name: <span>${product.productname}</span></h3>
+          <h3>Category: <span>${product.category}</span></h3>
+          <h3>Price: <span>$${product.price}</span></h3>
+        </div>
+
+        <div class="btns">
+          <button onclick="deleteFromCart(${index})">
+            Remove
+          </button>
+        </div>
+
+      </div>
+    `
+   ;
   });
 
-  console.log(clickedCard);
 
-  cartsData.push(clickedCard);
-  renderCartsUi();
-  alert("item added to cart");
+  // PlaceOrder
+  cartHTML += `
+    <div style="margin-top:20px;">
+      <button onclick="placeOrder()">
+        Place Order
+      </button>
+    </div>
+  `;
+
+
+  cartScreen.innerHTML = cartHTML;
+
+  updateCartCount();
+}
+
+// ===============================
+// Update Cart Count
+// ===============================
+
+function updateCartCount() {
+  cartBtn.textContent = `Cart (${cartsData.length})`;
+}
+
+// ===============================
+// Add To Cart
+// ===============================
+
+section.addEventListener("click", async (event) => {
+  const button = event.target;
+
+  if (!button.classList.contains("add-to-cart-btn")) {
+    return;
+  }
+
+  const productIndex = Number(button.dataset.index);
+
+  const selectedProduct = productsData[productIndex];
+
+  try {
+    await fetch("http://localhost:5000/api/cart", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(selectedProduct),
+    });
+
+    await getCartItems();
+
+    alert("Item added to cart");
+  } catch (error) {
+    console.error("Add To Cart Error:", error);
+  }
 });
 
-// ---------------
+// ===============================
+// Delete From Cart
+// ===============================
 
-// toogle cartscreen and homescreen
-cartBtn.addEventListener("click", function () {
+async function deleteFromCart(index) {
+  try {
+    await fetch(
+      `http://localhost:5000/api/cart/${index}`,
+      {
+        method: "DELETE",
+      }
+    );
+
+    await getCartItems();
+  } catch (error) {
+    console.error("Delete Error:", error);
+  }
+}
+
+// ===============================
+// Navigation
+// ===============================
+
+cartBtn.addEventListener("click", () => {
   cartScreen.style.display = "flex";
 });
 
-homeBtn.addEventListener("click", function () {
+homeBtn.addEventListener("click", () => {
   cartScreen.style.display = "none";
 });
 
-// delete function
+// Cart Icon
 
-function deleteFromCart(id) {
-  let result = cartsData.filter(function(elem, index){
-    return index !== id
-  })
+cartIcon.addEventListener("click", () => {
+  cartScreen.style.display = "flex";
+});
 
-  cartsData = result
-  renderCartsUi()
+// Profile Icon
 
+profileIcon.addEventListener("click", () => {
+  window.location.href =
+    "profile.html";
+});
+
+const logoutBtn =
+  document.querySelector("#logout");
+
+logoutBtn.addEventListener(
+  "click",
+  function () {
+    localStorage.removeItem("token");
+
+    localStorage.removeItem("user");
+
+    window.location.href =
+      "login.html";
+  }
+);
+// ===============================
+// Initial Load
+// ===============================
+
+getProducts();
+getCartItems();
+
+// ===============================
+// Order placing
+// ===============================
+
+async function placeOrder() {
+  if (cartsData.length === 0) {
+    alert("Cart is Empty");
+    return;
+  }
+
+  const user = JSON.parse(
+    localStorage.getItem("user")
+  );
+
+  const totalPrice = cartsData.reduce(
+    (total, item) => total + item.price,
+    0
+  );
+
+  const orderData = {
+    userId: user.id,
+    items: cartsData,
+    totalPrice,
+  };
+
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/orders",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+        body: JSON.stringify(orderData),
+      }
+    );
+
+    const data =
+      await response.json();
+
+    alert(data.message);
+
+    cartsData = [];
+
+    renderCartsUi();
+  } catch (error) {
+    console.error(error);
+
+    alert("Order Failed");
+  }
 }
